@@ -1,0 +1,45 @@
+# BGCRBLX - Roblox Background Check Tool
+
+## Requirements
+- Node.js 18+
+- Python 3.10+
+- MongoDB (local or Atlas)
+
+## Quick Setup
+
+### 1. Backend
+```bash
+cd backend
+pip install -r requirements.txt
+```
+Edit `backend/.env` and set your MongoDB connection:
+```
+MONGO_URL=mongodb://localhost:27017
+DB_NAME=bgcrblx
+```
+Start the backend:
+```bash
+uvicorn server:app --host 0.0.0.0 --port 8001
+```
+
+### 2. Frontend
+```bash
+cd frontend
+npm install
+```
+Edit `frontend/.env` and set:
+```
+REACT_APP_BACKEND_URL=http://localhost:8001
+```
+Start the frontend:
+```bash
+npm start
+```
+
+### 3. Open
+Go to `http://localhost:3000` in your browser.
+
+## Notes
+- The backend seeds 46 blacklisted Roblox groups on first startup.
+- No API keys needed — all Roblox APIs used are public.
+- Search any Roblox username to run a background check.
